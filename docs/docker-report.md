@@ -6,7 +6,7 @@
 
 WalletApp — терминальное приложение на Java 17 для учёта личных финансов. Первый этап сборки использует Maven и JDK 17. Команда `mvn -B -ntp verify` запускает проверки и собирает исполняемый JAR. На втором этапе Temurin JRE 17 запускает JAR командой `java -jar /app/app.jar` от пользователя с UID 10001. Из этапа сборки копируется только JAR. Maven, компилятор Java и исходники остаются на этапе сборки. [Dockerfile](../Dockerfile)
 
-При отправке коммита в `main` GitHub Actions получает исходники и входит в GHCR со встроенным `GITHUB_TOKEN` с правом `packages: write`. Один вызов `docker buildx build` собирает образ для `linux/amd64` и `linux/arm64`, задаёт тег через `--tag` и публикует образ через `--push`. Тег `sha-<полный SHA коммита>` связывает образ с версией исходников. [Workflow](../.github/workflows/docker-publish.yml)
+Maven-проверки и Docker-публикация настроены в одном workflow. Job `verify` получает исходники, запускает проверки и сохраняет JAR. При отправке коммита в `main` job `publish` стартует после успешной `verify` и входит в GHCR со встроенным `GITHUB_TOKEN` с правом `packages: write`. Один вызов `docker buildx build` собирает образ для `linux/amd64` и `linux/arm64`, задаёт тег через `--tag` и публикует образ через `--push`. Тег `sha-<полный SHA коммита>` связывает образ с версией исходников. [Workflow](../.github/workflows/ci-cd.yml)
 
 ## Результаты проверок
 

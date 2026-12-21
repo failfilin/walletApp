@@ -22,10 +22,10 @@ docker build -t walletapp:local .
 docker run --rm -it -v walletapp-local-data:/data walletapp:local
 ```
 
-Для запуска опубликованной версии скопируйте полный тег образа из сводки успешного workflow **Publish Docker image**. Если у вас открыт коммит, для которого он прошёл, тег можно получить командой `git rev-parse HEAD`.
+Проверенный образ доступен в публичном пакете GHCR. Теги новых версий указаны в сводке workflow **Publish Docker image**.
 
 ```sh
-IMAGE="ghcr.io/failfilin/walletapp:sha-$(git rev-parse HEAD)"
+IMAGE=ghcr.io/failfilin/walletapp:sha-13dd071fc69b7330510cecf599fae06762e0e169
 docker pull "$IMAGE"
 docker run --rm -it -v walletapp-data:/data "$IMAGE"
 ```
@@ -33,6 +33,8 @@ docker run --rm -it -v walletapp-data:/data "$IMAGE"
 В контейнере доступны те же команды, что и при запуске JAR. Введите `help` для справки и `exit` для сохранения кошелька и выхода. Именованный том `walletapp-data` сохраняет данные и созданные в рабочем каталоге файлы между запусками.
 
 При отправке коммита в `main` GitHub Actions получает исходный код и входит в GHCR с помощью встроенного `GITHUB_TOKEN` с правом `packages: write`. Команда `docker buildx build` собирает образ для `linux/amd64` и `linux/arm64`, тегирует его как `sha-<полный SHA коммита>` и публикует через `--push`. На первом этапе Dockerfile Maven выполняет `verify` и собирает JAR. На финальном этапе JAR запускается в Temurin JRE 17 от непривилегированного пользователя. После публикации workflow скачивает образ и проверяет, что баланс сохраняется между двумя запусками.
+
+[Отчёт о сборке, публикации и проверке образа](docs/docker-report.md).
 
 ## Первый сеанс
 

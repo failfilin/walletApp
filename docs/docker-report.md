@@ -12,18 +12,18 @@ Maven-проверки и Docker-публикация настроены в од
 
 | Проверка | Результат |
 | --- | --- |
-| Сборка Java | `BUILD SUCCESS`. Maven собрал исполняемый JAR, все 35 проверок прошли. |
+| Сборка Java | Job `verify` собрала и сохранила исполняемый JAR. Все 35 проверок Maven прошли. [Журнал job verify](https://github.com/failfilin/walletApp/actions/runs/50767899997/job/156663069767) |
 | Локальная сборка Docker | Образ `walletapp:local` собран в Linux-VM на Apple Silicon для `linux/arm64`. Проверено, что в runtime есть JRE 17, а Maven, `javac` и каталог исходников отсутствуют. |
-| Публикация в GHCR | Job `publish` успешно завершилась. GHCR принял образ с тегом коммита для обеих архитектур. [Запуск GitHub Actions](https://github.com/failfilin/walletApp/actions/runs/50753173222/job/156614548779) |
+| Публикация в GHCR | Job `publish` успешно завершилась после `verify` в том же запуске workflow. GHCR принял образ с тегом коммита для обеих архитектур. [Журнал job publish](https://github.com/failfilin/walletApp/actions/runs/50767899997/job/156663660857) |
 | Скачивание и запуск | GitHub Actions скачал и запустил образ после публикации. В локальной Linux-VM независимо подтверждены скачивание с пустой конфигурацией Docker и запуск варианта `linux/arm64`. [Публичный пакет WalletApp](https://github.com/users/failfilin/packages/container/package/walletapp) |
 | Сохранение кошелька | Для локального и опубликованного образов проверены регистрация, вход, запись дохода и перезапуск с тем же томом. В обоих сеансах приложение показало `Баланс — 100.00`. |
 
-OCI-индекс опубликованного образа имеет digest `sha256:2adb5b72d8299711b81b6527bac61a1c0405ecbf8b70fba7b7a67de4cda26cab`. [Коммит, из которого собран образ](https://github.com/failfilin/walletApp/commit/13dd071fc69b7330510cecf599fae06762e0e169)
+OCI-индекс опубликованного образа имеет digest `sha256:dc1963f3f3c7f3402f1dabcea656d69a25472a00022cd9e966de1a11c435666d`. [Коммит, из которого собран образ](https://github.com/failfilin/walletApp/commit/42b8e5c4a4786c47e9d53f5f1ff3f102073563e7)
 
 ## Как повторить запуск
 
 ```sh
-IMAGE=ghcr.io/failfilin/walletapp:sha-13dd071fc69b7330510cecf599fae06762e0e169
+IMAGE=ghcr.io/failfilin/walletapp:sha-42b8e5c4a4786c47e9d53f5f1ff3f102073563e7
 docker pull "$IMAGE"
 docker run --rm -it -v walletapp-data:/data "$IMAGE"
 ```

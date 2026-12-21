@@ -25,7 +25,7 @@ docker run --rm -it -v walletapp-local-data:/data walletapp:local
 Проверенный образ доступен в публичном пакете GHCR. Теги новых версий указаны в сводке workflow **WalletApp CI/CD**.
 
 ```sh
-IMAGE=ghcr.io/failfilin/walletapp:sha-13dd071fc69b7330510cecf599fae06762e0e169
+IMAGE=ghcr.io/failfilin/walletapp:sha-42b8e5c4a4786c47e9d53f5f1ff3f102073563e7
 docker pull "$IMAGE"
 docker run --rm -it -v walletapp-data:/data "$IMAGE"
 ```
